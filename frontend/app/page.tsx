@@ -13,7 +13,7 @@ export default function Home() {
   const [formData, setFormData] = useState({
     product_type: "",
     target_market: "SMBs",
-    country: "",
+    country: "Global",
     features: "",
   });
 
@@ -60,10 +60,6 @@ export default function Home() {
 
       <div className="relative z-10 max-w-6xl mx-auto px-4 pt-16">
         <header className="text-center mb-16">
-          <div className="inline-flex items-center px-4 py-2 rounded-full bg-navy-light text-navy text-sm font-bold mb-6 animate-bounce">
-            <Sparkles size={16} className="mr-2" />
-            AI-Powered Pricing Intelligence
-          </div>
           <h1 className="text-6xl font-black text-navy tracking-tight mb-4 drop-shadow-sm">
             TierCraft <span className="text-navy/80">AI</span>
           </h1>
@@ -77,7 +73,6 @@ export default function Home() {
             <div className="space-y-8">
               <div className="group">
                 <label className="flex items-center text-xs font-black text-navy/60 mb-3 uppercase tracking-[0.2em]">
-                  <Layout size={14} className="mr-2" />
                   Product Type
                 </label>
                 <input
@@ -90,7 +85,6 @@ export default function Home() {
               </div>
               <div className="group">
                 <label className="flex items-center text-xs font-black text-navy/60 mb-3 uppercase tracking-[0.15em]">
-                  <Target size={14} className="mr-2" />
                   Target Market
                 </label>
                 <select
@@ -107,7 +101,6 @@ export default function Home() {
               </div>
               <div className="group">
                 <label className="flex items-center text-xs font-black text-navy/60 mb-3 uppercase tracking-[0.15em]">
-                  <Globe size={14} className="mr-2" />
                   Country/Region
                 </label>
                 <input
@@ -121,7 +114,6 @@ export default function Home() {
             </div>
             <div className="flex flex-col h-full">
               <label className="flex items-center text-xs font-black text-navy/60 mb-3 uppercase tracking-[0.15em]">
-                <ListChecks size={14} className="mr-2" />
                 Key Features (one per line)
               </label>
               <textarea
@@ -147,17 +139,7 @@ export default function Home() {
                 </>
               ) : (
                 <>
-                  {result ? (
-                    <>
-                      <RefreshCw size={24} className="mr-2" />
-                      Regenerate
-                    </>
-                  ) : (
-                    <>
-                      <Sparkles size={24} className="mr-2" />
-                      Craft My Pricing
-                    </>
-                  )}
+                  {result ? "Regenerate" : "Craft My Pricing"}
                 </>
               )}
             </button>
@@ -167,7 +149,6 @@ export default function Home() {
                 disabled={loading}
                 className="bg-white text-navy border-4 border-navy/10 px-10 py-4 rounded-2xl font-black text-lg hover:bg-navy-light hover:border-navy transition-all disabled:opacity-50 active:scale-95 flex items-center"
                 >
-                <DollarSign size={24} className="mr-2" />
                 Make it cheaper
                 </button>
             )}
@@ -185,9 +166,16 @@ export default function Home() {
         )}
 
         {loading && (
-          <div className="flex flex-col items-center justify-center py-20 space-y-4">
-            <div className="w-12 h-12 border-4 border-navy border-t-transparent rounded-full animate-spin"></div>
-            <p className="text-navy font-bold animate-pulse">Analyzing market data...</p>
+          <div className="flex flex-col items-center justify-center py-32 space-y-8 animate-in fade-in zoom-in duration-500">
+            <div className="flex space-x-3">
+              <div className="w-4 h-12 bg-navy rounded-full animate-bounce-subtle" style={{ animationDelay: '0s' }}></div>
+              <div className="w-4 h-12 bg-navy/60 rounded-full animate-bounce-subtle" style={{ animationDelay: '0.1s' }}></div>
+              <div className="w-4 h-12 bg-navy/30 rounded-full animate-bounce-subtle" style={{ animationDelay: '0.2s' }}></div>
+            </div>
+            <div className="text-center">
+              <h3 className="text-2xl font-black text-navy uppercase tracking-widest animate-pulse">Analyzing</h3>
+              <p className="text-gray-500 font-medium">Searching market data & calibrating tiers...</p>
+            </div>
           </div>
         )}
 
@@ -202,31 +190,33 @@ export default function Home() {
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                <div className="bg-white p-8 rounded-3xl border border-gray-100 shadow-sm">
-                    <h3 className="text-xl font-bold text-navy mb-4">Positioning Statement</h3>
-                    <p className="text-gray-700 italic leading-relaxed">"{result.positioning}"</p>
+                <div className="bg-white/80 backdrop-blur-xl p-10 rounded-[2.5rem] border border-white/50 shadow-2xl">
+                    <h3 className="text-xs font-black text-navy/40 uppercase tracking-[0.2em] mb-6">Expert Positioning</h3>
+                    <p className="text-2xl font-bold text-navy leading-snug">"{result.positioning}"</p>
                     
-                    <h3 className="text-xl font-bold text-navy mt-8 mb-4">Why this works</h3>
-                    <ul className="space-y-3">
-                        {result.reasoning.map((reason, i) => (
-                            <li key={i} className="flex items-start text-sm text-gray-600">
-                                <span className="text-navy mr-2">•</span>
-                                {reason}
-                            </li>
-                        ))}
-                    </ul>
+                    <div className="mt-10 pt-10 border-t border-gray-100">
+                        <h3 className="text-xs font-black text-navy/40 uppercase tracking-[0.2em] mb-6">Execution Strategy</h3>
+                        <ul className="space-y-4">
+                            {result.reasoning.map((reason, i) => (
+                                <li key={i} className="flex items-start text-sm font-bold text-gray-600">
+                                    <span className="w-5 h-5 bg-navy/5 text-navy rounded-full flex items-center justify-center mr-3 mt-0.5 mt-[-2px] shrink-0 text-[10px]">✓</span>
+                                    {reason}
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
                 </div>
 
-                <div className="bg-white p-8 rounded-3xl border border-gray-100 shadow-sm">
-                    <h3 className="text-xl font-bold text-navy mb-2">Quality Scores</h3>
-                    <p className="text-sm text-gray-500 mb-6">AI evaluation based on current market trends.</p>
+                <div className="bg-white/80 backdrop-blur-xl p-10 rounded-[2.5rem] border border-white/50 shadow-2xl">
+                    <h3 className="text-xs font-black text-navy/40 uppercase tracking-[0.2em] mb-2">Internal Validation</h3>
+                    <p className="text-sm text-gray-400 font-medium mb-8">Proprietary AI scoring engine.</p>
                     <ScoreMeters scores={result.quality_scores} />
                     
-                    <div className="mt-8 p-4 bg-navy-light rounded-2xl border border-navy/10">
-                        <h4 className="text-sm font-bold text-navy mb-2">Market Summary</h4>
+                    <div className="mt-10 p-6 bg-navy text-white rounded-[2rem] shadow-xl shadow-navy/20">
+                        <h4 className="text-xs font-black uppercase tracking-[0.2em] mb-4 opacity-60">Market Intelligence Summary</h4>
                         <div className="flex flex-wrap gap-2">
                             {result.market_summary.map((summary, i) => (
-                                <span key={i} className="text-xs bg-white text-navy px-3 py-1 rounded-full border border-navy/20">
+                                <span key={i} className="text-[10px] font-black uppercase tracking-wider bg-white/10 text-white px-4 py-2 rounded-full border border-white/10">
                                     {summary}
                                 </span>
                             ))}

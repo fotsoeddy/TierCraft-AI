@@ -3,54 +3,55 @@ import { CheckCircle2, ArrowRight } from "lucide-react";
 
 export default function PricingCards({ tiers }: { tiers: PricingTier[] }) {
   return (
-    <div className="grid grid-cols-1 md:grid-cols-3 gap-8 my-10">
+    <div className="grid grid-cols-1 md:grid-cols-3 gap-8 my-10 relative">
       {tiers.map((tier) => (
         <div
           key={tier.name}
-          className={`relative flex flex-col p-8 bg-white rounded-2xl border ${
+          className={`relative flex flex-col p-8 rounded-[2rem] transition-all duration-500 hover:translate-y-[-8px] hover:shadow-2xl ${
             tier.name.toLowerCase() === "pro"
-              ? "border-navy ring-1 ring-navy shadow-xl scale-105 z-10"
-              : "border-gray-200 shadow-sm"
+              ? "bg-navy text-white shadow-blue-900/40 shadow-2xl scale-105 z-10"
+              : "bg-white/80 backdrop-blur-xl border border-white/50 shadow-xl"
           }`}
         >
           {tier.name.toLowerCase() === "pro" && (
-            <div className="absolute top-0 right-8 -translate-y-1/2 bg-navy text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
-              Best Value
+            <div className="absolute top-0 right-10 -translate-y-1/2 bg-yellow-400 text-navy text-[10px] font-black px-4 py-1.5 rounded-full uppercase tracking-[0.2em] shadow-lg">
+              Most Popular
             </div>
           )}
-          <div className="mb-6">
-            <h3 className="text-xl font-bold text-gray-900">{tier.name}</h3>
-            <p className="mt-2 text-sm text-gray-500 min-h-[40px]">{tier.description}</p>
-          </div>
           <div className="mb-8">
-            <div className="flex items-baseline">
-              <span className="text-4xl font-extrabold text-navy">
-                {tier.currency}
-                {tier.monthly_price}
+            <h3 className={`text-2xl font-black tracking-tight ${tier.name.toLowerCase() === "pro" ? "text-white" : "text-navy"}`}>
+              {tier.name}
+            </h3>
+            <p className={`mt-2 text-sm font-medium leading-relaxed opacity-70`}>{tier.description}</p>
+          </div>
+          <div className="mb-10">
+            <div className="flex items-baseline gap-1">
+              <span className="text-5xl font-black tracking-tighter">
+                {tier.currency}{tier.monthly_price}
               </span>
-              <span className="ml-1 text-gray-500 text-sm">/mo</span>
+              <span className="text-sm font-bold opacity-60">/month</span>
             </div>
-            <div className="mt-1 text-sm text-gray-400">
-                {tier.currency}{tier.yearly_price}/yr billed annually
+            <div className="mt-2 text-xs font-bold uppercase tracking-widest opacity-40">
+                {tier.currency}{tier.yearly_price} billed annually
             </div>
           </div>
-          <ul className="flex-1 space-y-4 mb-8">
+          <ul className="flex-1 space-y-5 mb-10">
             {tier.features.map((feature, i) => (
-              <li key={i} className="flex items-start text-sm text-gray-600">
-                <CheckCircle2 className="w-5 h-5 text-navy mr-3 shrink-0" />
-                {feature}
+              <li key={i} className="flex items-start text-sm font-semibold">
+                <CheckCircle2 className={`w-5 h-5 mr-3 shrink-0 ${tier.name.toLowerCase() === "pro" ? "text-yellow-400" : "text-navy"}`} />
+                <span className="opacity-80">{feature}</span>
               </li>
             ))}
           </ul>
           <button
-            className={`w-full py-3 px-4 rounded-xl font-semibold transition-all flex items-center justify-center group ${
+            className={`w-full py-5 px-6 rounded-2xl font-black text-sm uppercase tracking-widest transition-all flex items-center justify-center group ${
               tier.name.toLowerCase() === "pro"
-                ? "bg-navy text-white hover:bg-navy-hover"
-                : "border-2 border-navy text-navy hover:bg-navy-light"
+                ? "bg-white text-navy hover:bg-yellow-400"
+                : "bg-navy text-white hover:bg-navy-hover shadow-lg shadow-navy/20"
             }`}
           >
-            Get Started
-            <ArrowRight size={16} className="ml-2 group-hover:translate-x-1 transition-transform" />
+            Select Plan
+            <ArrowRight size={18} className="ml-2 group-hover:translate-x-1 transition-transform" />
           </button>
         </div>
       ))}

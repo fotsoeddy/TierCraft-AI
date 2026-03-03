@@ -37,20 +37,55 @@ def generate_tiers(state: GraphState):
         cheaper_constraint = "STRICT CONSTRAINT: Make the pricing 20-30% cheaper than standard market rates. Focus on extreme affordability."
 
     prompt = f"""
-    Generate 3 pricing tiers (Starter, Pro, Business) for:
+    Generate 3 distinct pricing tiers (Starter, Pro, Business) for this SaaS product:
     Product: {request.product_type}
     Insights: {insights}
     Features: {", ".join(request.features)}
     {cheaper_constraint}
     
-    Return JSON matching the PricingResponse schema but as a draft:
+    You MUST return a JSON object that EXACTLY follows this structure:
     {{
-        "positioning": "text",
-        "tiers": [{{ "name": "Starter", ... }}, {{ "name": "Pro", ... }}, {{ "name": "Business", ... }}],
-        "reasoning": ["point1", "point2"]
+        "market_summary": ["A list of 3-5 strings describing the market landscape"],
+        "positioning": "A concise 1-sentence brand positioning statement",
+        "reasoning": ["3-5 strings explaining why this pricing is strategic"],
+        "quality_scores": {{
+            "affordability": 85,
+            "clarity": 90,
+            "market_fit": 80
+        }},
+        "tiers": [
+            {{
+                "name": "Starter",
+                "monthly_price": "9.99",
+                "yearly_price": "99.00",
+                "currency": "$",
+                "description": "Perfect for individuals and small projects.",
+                "features": ["Feature 1", "Feature 2"]
+            }},
+            {{
+                "name": "Pro",
+                "monthly_price": "29.99",
+                "yearly_price": "299.00",
+                "currency": "$",
+                "description": "Best value for growing teams. Includes priority support.",
+                "features": ["Everything in Starter", "Feature 3", "Feature 4"]
+            }},
+            {{
+                "name": "Business",
+                "monthly_price": "99.99",
+                "yearly_price": "999.00",
+                "currency": "$",
+                "description": "Enterprise-grade features and security.",
+                "features": ["Everything in Pro", "Feature 5", "Feature 6", "Custom SLA"]
+            }}
+        ]
     }}
-    Ensure Pro is marked as 'Best value' in description or similar.
-    Provide monthly and yearly prices.
+    
+    CRITICAL RULES:
+    1. Every tier MUST have "monthly_price", "yearly_price", "currency", "description", and "features".
+    2. Prices should be strings (e.g., "19.99") or numbers.
+    3. The "currency" MUST be a symbol like "$", "€", or "£".
+    4. Ensure the high-level fields "market_summary", "positioning", "reasoning", and "quality_scores" are also included.
     """
     response = get_llm_response(prompt)
     draft = json.loads(response)
@@ -98,14 +133,30 @@ def revise_tiers(state: GraphState):
 
 def finalize(state: GraphState):
     draft = state["pricing_draft"]
-    eval_scores = state["evaluation"]["scores"]
-    analysis = state["market_analysis"]
+    eval_scores = state.get("evaluation", {}).get("scores", {"affordability": 0, "clarity": 0, "market_fit": 0})
+    analysis = state.get("market_analysis", [])
     
+    # Ensure nested objects exist to prevent validation errors if LLM skips reality_check
+    if not eval_scores:
+        eval_scores = draft.get("quality_scores", {"affordability": 70, "clarity": 70, "market_fit": 70})
+
+    # Validate tiers structure
+    processed_tiers = []
+    for tier in draft.get("tiers", []):
+        processed_tiers.append({
+            "name": tier.get("name", "Tier"),
+            "monthly_price": tier.get("monthly_price", "0.00"),
+            "yearly_price": tier.get("yearly_price", "0.00"),
+            "currency": tier.get("currency", "$"),
+            "description": tier.get("description", ""),
+            "features": tier.get("features", [])
+        })
+
     final = PricingResponse(
-        market_summary=analysis,
-        positioning=draft["positioning"],
-        tiers=draft["tiers"],
-        reasoning=draft["reasoning"],
+        market_summary=draft.get("market_summary", analysis),
+        positioning=draft.get("positioning", "Value-based pricing for your SaaS."),
+        tiers=processed_tiers,
+        reasoning=draft.get("reasoning", []),
         quality_scores=eval_scores
     )
     return {**state, "final_output": final}

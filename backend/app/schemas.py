@@ -1,5 +1,4 @@
-from pydantic import BaseModel, Field
-from typing import List, Optional
+from typing import List, Optional, Union
 
 class PricingRequest(BaseModel):
     product_type: str
@@ -10,8 +9,8 @@ class PricingRequest(BaseModel):
 
 class PricingTier(BaseModel):
     name: str
-    monthly_price: str
-    yearly_price: str
+    monthly_price: Union[str, float, int]
+    yearly_price: Union[str, float, int]
     currency: str
     description: str
     features: List[str]

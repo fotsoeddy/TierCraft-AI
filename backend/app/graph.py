@@ -83,7 +83,7 @@ def generate_tiers(state: GraphState):
     
     CRITICAL RULES:
     1. Every tier MUST have "monthly_price", "yearly_price", "currency", "description", and "features".
-    2. Prices should be strings (e.g., "19.99") or numbers.
+    2. Prices MUST be simple numbers or strings like "19.99" (NOT objects or dicts).
     3. The "currency" MUST be a symbol like "$", "€", or "£".
     4. Ensure the high-level fields "market_summary", "positioning", "reasoning", and "quality_scores" are also included.
     """
@@ -132,32 +132,65 @@ def revise_tiers(state: GraphState):
     return {**state, "pricing_draft": new_draft, "iteration_count": state["iteration_count"] + 1}
 
 def finalize(state: GraphState):
-    draft = state["pricing_draft"]
-    eval_scores = state.get("evaluation", {}).get("scores", {"affordability": 0, "clarity": 0, "market_fit": 0})
-    analysis = state.get("market_analysis", [])
+    draft = state.get("pricing_draft", {})
+    if not isinstance(draft, dict):
+        draft = {}
+        
+    eval_data = state.get("evaluation", {})
+    eval_scores = eval_data.get("scores")
     
-    # Ensure nested objects exist to prevent validation errors if LLM skips reality_check
-    if not eval_scores:
+    if not eval_scores or not isinstance(eval_scores, dict):
         eval_scores = draft.get("quality_scores", {"affordability": 70, "clarity": 70, "market_fit": 70})
 
-    # Validate tiers structure
+    analysis = state.get("market_analysis", [])
+    
+    # Robustly handle tiers (could be a list or a dict from some LLMs)
+    raw_tiers = draft.get("tiers", [])
+    if isinstance(raw_tiers, dict):
+        raw_tiers = list(raw_tiers.values())
+    elif not isinstance(raw_tiers, list):
+        raw_tiers = []
+
     processed_tiers = []
-    for tier in draft.get("tiers", []):
+    for i, tier in enumerate(raw_tiers):
+        if not isinstance(tier, dict): continue
+        
+        # Extremely defensive extraction
+        t_name = tier.get("name") or tier.get("title") or f"Tier {i+1}"
+        t_monthly = tier.get("monthly_price") or tier.get("price") or tier.get("monthly") or "0.00"
+        t_yearly = tier.get("yearly_price") or tier.get("annual_price") or tier.get("yearly") or "0.00"
+        t_currency = tier.get("currency") or "$"
+        t_desc = tier.get("description") or tier.get("desc") or ""
+        t_features = tier.get("features") or []
+        
+        # Ensure prices aren't dicts (sometimes LLMs return {"value": 10, "discount": ...})
+        if isinstance(t_monthly, dict): t_monthly = str(t_monthly.get("value", "0.00"))
+        if isinstance(t_yearly, dict): t_yearly = str(t_yearly.get("value", "0.00"))
+
         processed_tiers.append({
-            "name": tier.get("name", "Tier"),
-            "monthly_price": tier.get("monthly_price", "0.00"),
-            "yearly_price": tier.get("yearly_price", "0.00"),
-            "currency": tier.get("currency", "$"),
-            "description": tier.get("description", ""),
-            "features": tier.get("features", [])
+            "name": t_name,
+            "monthly_price": str(t_monthly),
+            "yearly_price": str(t_yearly),
+            "currency": str(t_currency),
+            "description": str(t_desc),
+            "features": t_features if isinstance(t_features, list) else [str(t_features)]
         })
 
+    # Final validation check for scores
+    valid_scores = {
+        "affordability": float(eval_scores.get("affordability", 70)),
+        "clarity": float(eval_scores.get("clarity", 70)),
+        "market_fit": float(eval_scores.get("market_fit", 70))
+    }
+
+    print(f"DEBUG: Finalizing results with {len(processed_tiers)} tiers.")
+    
     final = PricingResponse(
-        market_summary=draft.get("market_summary", analysis),
-        positioning=draft.get("positioning", "Value-based pricing for your SaaS."),
+        market_summary=draft.get("market_summary", analysis) if isinstance(draft.get("market_summary"), list) else analysis,
+        positioning=str(draft.get("positioning", "Value-based pricing.")),
         tiers=processed_tiers,
-        reasoning=draft.get("reasoning", []),
-        quality_scores=eval_scores
+        reasoning=draft.get("reasoning", []) if isinstance(draft.get("reasoning"), list) else [],
+        quality_scores=valid_scores
     )
     return {**state, "final_output": final}
 

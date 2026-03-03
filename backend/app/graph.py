@@ -85,7 +85,8 @@ def generate_tiers(state: GraphState):
     1. Every tier MUST have "monthly_price", "yearly_price", "currency", "description", and "features".
     2. Prices MUST be simple numbers or strings like "19.99" (NOT objects or dicts).
     3. The "currency" MUST be a symbol like "$", "€", or "£".
-    4. Ensure the high-level fields "market_summary", "positioning", "reasoning", and "quality_scores" are also included.
+    4. NO FREE PLANS: The lowest tier must be a paid plan (e.g., $9, $19, etc.). DO NOT generate a free trial or free tier.
+    5. Ensure the high-level fields "market_summary", "positioning", "reasoning", and "quality_scores" are also included.
     """
     response = get_llm_response(prompt)
     draft = json.loads(response)

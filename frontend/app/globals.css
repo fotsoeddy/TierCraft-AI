@@ -1,83 +1,41 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --navy: #000080;
+  --navy-hover: #000066;
+  --navy-light: #e2e8f0;
+  --secondary: #64748b;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: 'Inter', system-ui, sans-serif;
   --color-navy: #000080;
   --color-navy-hover: #000066;
-  --color-navy-light: #e6e6ff;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-  --background: #020617;
-  --foreground: #ffffff;
-}
+  --color-navy-light: #e2e8f0;
+  --color-secondary: #64748b;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: 'Inter', sans-serif;
+  font-family: 'Inter', system-ui, sans-serif;
   overflow-x: hidden;
-}
-
-.mesh-container {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: -1;
-  background-color: #020617;
-  overflow: hidden;
-}
-
-.mesh-blob {
-  position: absolute;
-  filter: blur(80px);
-  border-radius: 50%;
-  opacity: 0.4;
-  animation: move 20s infinite alternate;
-}
-
-.mesh-blob-1 {
-  width: 600px;
-  height: 600px;
-  background: radial-gradient(circle, #000080 0%, transparent 70%);
-  top: -10%;
-  right: -10%;
-}
-
-.mesh-blob-2 {
-  width: 500px;
-  height: 500px;
-  background: radial-gradient(circle, #4f46e5 0%, transparent 70%);
-  bottom: -10%;
-  left: -10%;
-  animation-delay: -5s;
-}
-
-.mesh-blob-3 {
-  width: 400px;
-  height: 400px;
-  background: radial-gradient(circle, #7c3aed 0%, transparent 70%);
-  top: 40%;
-  left: 20%;
-  animation-delay: -10s;
 }
 
 @keyframes move {
   from { transform: translate(0, 0) scale(1); }
   to { transform: translate(100px, 100px) scale(1.1); }
 }
+
+.bg-navy { background-color: var(--navy); }
+.text-navy { color: var(--navy); }
+.border-navy { border-color: var(--navy); }
+.hover\:bg-navy-hover:hover { background-color: var(--navy-hover); }
+.bg-navy-light { background-color: var(--navy-light); }
 
 .glow-navy {
   box-shadow: 0 0 30px rgba(0, 0, 128, 0.4);

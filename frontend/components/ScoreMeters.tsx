@@ -9,22 +9,20 @@ export default function ScoreMeters({ scores }: { scores: QualityScores }) {
   ];
 
   return (
-    <div className="space-y-8 my-10">
+    <div className="grid grid-cols-1 md:grid-cols-3 gap-6 my-8 p-8 bg-gray-50/50 rounded-[2rem] border border-gray-100">
       {categories.map((cat) => (
         <div key={cat.label} className="space-y-4">
-          <div className="flex justify-between items-end text-[10px] font-black uppercase tracking-[0.3em] font-mono">
-            <div className="flex items-center text-white/40">
-                <cat.icon size={14} className="mr-3 text-blue-400" />
+          <div className="flex justify-between items-center text-xs font-black uppercase tracking-widest">
+            <div className="flex items-center text-secondary">
+                <cat.icon size={14} className="mr-2" />
                 {cat.label}
             </div>
-            <span className="text-white text-lg">{cat.value}%</span>
+            <span className="text-navy">{cat.value}%</span>
           </div>
-          <div className="w-full bg-white/5 rounded-full h-3 overflow-hidden p-[2px] border border-white/5">
+          <div className="w-full bg-gray-200/50 rounded-full h-3 overflow-hidden p-0.5">
             <div
-              className={`h-full rounded-full transition-all duration-[1500ms] ease-out shadow-[0_0_15px_rgba(59,130,246,0.3)] ${
-                cat.label === "Affordability" ? "bg-gradient-to-r from-blue-600 to-blue-400" : 
-                cat.label === "Clarity" ? "bg-gradient-to-r from-purple-600 to-purple-400" : 
-                "bg-gradient-to-r from-indigo-600 to-indigo-400"
+              className={`h-full rounded-full transition-all duration-1000 shadow-sm ${
+                cat.value > 80 ? "bg-navy" : cat.value > 60 ? "bg-navy/70" : "bg-navy/40"
               }`}
               style={{ width: `${cat.value}%` }}
             ></div>

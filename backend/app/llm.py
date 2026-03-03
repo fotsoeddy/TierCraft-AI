@@ -1,5 +1,5 @@
 from openai import OpenAI
-from backend.app.settings import settings
+from app.settings import settings
 
 client = OpenAI(api_key=settings.OPENAI_API_KEY)
 

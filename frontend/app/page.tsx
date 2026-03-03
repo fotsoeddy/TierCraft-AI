@@ -4,6 +4,7 @@ import { useState } from "react";
 import { PricingRequest, PricingResponse } from "./types";
 import PricingCards from "../components/PricingCards";
 import ScoreMeters from "../components/ScoreMeters";
+import { Sparkles, RefreshCw, DollarSign, Layout, Target, Globe, ListChecks, AlertCircle, Loader2 } from "lucide-react";
 
 export default function Home() {
   const [loading, setLoading] = useState(false);
@@ -46,38 +47,54 @@ export default function Home() {
   };
 
   return (
-    <main className="min-h-screen bg-gray-50 text-gray-900 pb-20">
-      <div className="max-w-6xl mx-auto px-4 pt-16">
+    <main className="min-h-screen bg-gray-50 text-gray-900 pb-20 relative overflow-hidden">
+      {/* Background with Image Overlay */}
+      <div className="absolute inset-0 z-0 opacity-10 pointer-events-none">
+        <img 
+          src="https://images.unsplash.com/photo-1557683316-973673baf926?auto=format&fit=crop&q=80&w=2000" 
+          alt="background" 
+          className="w-full h-full object-cover"
+        />
+      </div>
+      <div className="absolute inset-0 z-0 bg-gradient-to-b from-navy/5 to-transparent pointer-events-none"></div>
+
+      <div className="relative z-10 max-w-6xl mx-auto px-4 pt-16">
         <header className="text-center mb-16">
-          <h1 className="text-5xl font-extrabold text-navy tracking-tight mb-4">
-            TierCraft AI
+          <div className="inline-flex items-center px-4 py-2 rounded-full bg-navy-light text-navy text-sm font-bold mb-6 animate-bounce">
+            <Sparkles size={16} className="mr-2" />
+            AI-Powered Pricing Intelligence
+          </div>
+          <h1 className="text-6xl font-black text-navy tracking-tight mb-4 drop-shadow-sm">
+            TierCraft <span className="text-navy/80">AI</span>
           </h1>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            Optimized SaaS pricing tiers orchestrated by LangGraph and OpenAI.
+          <p className="text-xl text-gray-600 max-w-2xl mx-auto font-medium">
+            Orchestrate value-based pricing tiers with LangGraph and OpenAI.
           </p>
         </header>
 
-        <section className="bg-white p-8 rounded-3xl shadow-xl border border-gray-100 mb-12">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div className="space-y-6">
-              <div>
-                <label className="block text-sm font-bold text-gray-700 mb-2 uppercase tracking-wide">
+        <section className="bg-white/80 backdrop-blur-md p-10 rounded-[2.5rem] shadow-2xl shadow-navy/5 border border-white/50 mb-12 transform transition-all">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+            <div className="space-y-8">
+              <div className="group">
+                <label className="flex items-center text-xs font-black text-navy/60 mb-3 uppercase tracking-[0.2em]">
+                  <Layout size={14} className="mr-2" />
                   Product Type
                 </label>
                 <input
                   type="text"
-                  placeholder="e.g. CRM for Photographers, AI Video Editor"
-                  className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-navy focus:border-transparent transition-all outline-none"
+                  placeholder="e.g. CRM for Photographers"
+                  className="w-full px-6 py-4 rounded-2xl bg-gray-50 border border-gray-100 focus:bg-white focus:ring-4 focus:ring-navy/5 focus:border-navy transition-all duration-300 outline-none text-lg"
                   value={formData.product_type}
                   onChange={(e) => setFormData({ ...formData, product_type: e.target.value })}
                 />
               </div>
-              <div>
-                <label className="block text-sm font-bold text-gray-700 mb-2 uppercase tracking-wide">
+              <div className="group">
+                <label className="flex items-center text-xs font-black text-navy/60 mb-3 uppercase tracking-[0.15em]">
+                  <Target size={14} className="mr-2" />
                   Target Market
                 </label>
                 <select
-                  className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-navy focus:border-transparent transition-all outline-none bg-white"
+                  className="w-full px-6 py-4 rounded-2xl bg-gray-50 border border-gray-100 focus:bg-white focus:ring-4 focus:ring-navy/5 focus:border-navy transition-all duration-300 outline-none bg-white text-lg appearance-none cursor-pointer"
                   value={formData.target_market}
                   onChange={(e) => setFormData({ ...formData, target_market: e.target.value })}
                 >
@@ -88,47 +105,69 @@ export default function Home() {
                   <option value="Non-profits">Non-profits</option>
                 </select>
               </div>
-              <div>
-                <label className="block text-sm font-bold text-gray-700 mb-2 uppercase tracking-wide">
+              <div className="group">
+                <label className="flex items-center text-xs font-black text-navy/60 mb-3 uppercase tracking-[0.15em]">
+                  <Globe size={14} className="mr-2" />
                   Country/Region
                 </label>
                 <input
                   type="text"
-                  placeholder="e.g. USA, Global, Europe"
-                  className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-navy focus:border-transparent transition-all outline-none"
+                  placeholder="e.g. USA, Global"
+                  className="w-full px-6 py-4 rounded-2xl bg-gray-50 border border-gray-100 focus:bg-white focus:ring-4 focus:ring-navy/5 focus:border-navy transition-all duration-300 outline-none text-lg"
                   value={formData.country}
                   onChange={(e) => setFormData({ ...formData, country: e.target.value })}
                 />
               </div>
             </div>
-            <div>
-              <label className="block text-sm font-bold text-gray-700 mb-2 uppercase tracking-wide">
+            <div className="flex flex-col h-full">
+              <label className="flex items-center text-xs font-black text-navy/60 mb-3 uppercase tracking-[0.15em]">
+                <ListChecks size={14} className="mr-2" />
                 Key Features (one per line)
               </label>
               <textarea
-                placeholder="Cloud Storage&#10;Unlimited Users&#10;API Access&#10;Custom Branding"
+                placeholder="Cloud Storage&#10;Unlimited Users&#10;API Access"
                 rows={8}
-                className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-navy focus:border-transparent transition-all outline-none resize-none"
+                className="flex-1 w-full px-6 py-4 rounded-2xl bg-gray-50 border border-gray-100 focus:bg-white focus:ring-4 focus:ring-navy/5 focus:border-navy transition-all duration-300 outline-none resize-none text-lg"
                 value={formData.features}
                 onChange={(e) => setFormData({ ...formData, features: e.target.value })}
               />
             </div>
           </div>
 
-          <div className="flex flex-wrap gap-4 mt-10 justify-center">
+          <div className="flex flex-wrap gap-5 mt-12 justify-center">
             <button
               onClick={() => handleSubmit("generate")}
               disabled={loading || !formData.product_type}
-              className="bg-navy text-white px-8 py-3 rounded-xl font-bold hover:bg-navy-hover transition-all disabled:opacity-50 shadow-lg shadow-navy/20 active:scale-95"
+              className="bg-navy text-white px-10 py-4 rounded-2xl font-black text-lg hover:bg-navy-hover transition-all disabled:opacity-50 shadow-xl shadow-navy/30 active:scale-95 flex items-center group"
             >
-              {loading ? "Crafting..." : result ? "Regenerate" : "Generate Pricing"}
+              {loading ? (
+                <>
+                  <Loader2 size={24} className="mr-2 animate-spin" />
+                  Processing...
+                </>
+              ) : (
+                <>
+                  {result ? (
+                    <>
+                      <RefreshCw size={24} className="mr-2" />
+                      Regenerate
+                    </>
+                  ) : (
+                    <>
+                      <Sparkles size={24} className="mr-2" />
+                      Craft My Pricing
+                    </>
+                  )}
+                </>
+              )}
             </button>
             {result && (
                 <button
                 onClick={() => handleSubmit("cheaper")}
                 disabled={loading}
-                className="bg-white text-navy border-2 border-navy px-8 py-3 rounded-xl font-bold hover:bg-navy-light transition-all disabled:opacity-50 active:scale-95"
+                className="bg-white text-navy border-4 border-navy/10 px-10 py-4 rounded-2xl font-black text-lg hover:bg-navy-light hover:border-navy transition-all disabled:opacity-50 active:scale-95 flex items-center"
                 >
+                <DollarSign size={24} className="mr-2" />
                 Make it cheaper
                 </button>
             )}
@@ -136,8 +175,12 @@ export default function Home() {
         </section>
 
         {error && (
-          <div className="bg-red-50 border-l-4 border-red-500 p-4 mb-12 rounded-r-xl">
-            <p className="text-red-700 font-medium">{error}</p>
+          <div className="bg-red-50 border-2 border-red-100 p-6 mb-12 rounded-3xl flex items-start animate-in fade-in zoom-in duration-300">
+            <AlertCircle className="text-red-500 mr-4 mt-1 shrink-0" size={24} />
+            <div>
+                <h3 className="text-red-800 font-black mb-1">Configuration Error</h3>
+                <p className="text-red-700 font-medium">{error}</p>
+            </div>
           </div>
         )}
 

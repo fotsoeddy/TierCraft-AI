@@ -1,68 +1,80 @@
-# TierCraft AI - Pricing Optimizer Agent
+# 🛠️ TierCraft AI: Pricing Optimizer Agent
 
-TierCraft AI is an AI SaaS Pricing Optimizer Agent that generates 3 pricing tiers (Starter/Pro/Business) for a SaaS idea using LangGraph orchestration and OpenAI o4-mini.
+**TierCraft AI** is a professional AI SaaS Pricing Optimizer that generates 3 data-driven pricing tiers (Starter/Pro/Business) for any SaaS idea. It uses **LangGraph** orchestration and **OpenAI o4-mini** to analyze market positioning and refine tiers for maximum affordability and market fit.
 
-## Tech Stack
+---
 
-- **Backend**: FastAPI (Python), LangGraph, OpenAI SDK
-- **Frontend**: Next.js (App Router), TypeScript, TailwindCSS
-- **Orchestration**: LangGraph
+## 🚀 Key Features
 
-## Prerequisites
+- **LangGraph Orchestration**: A multi-step agent flow that analyzes, drafts, evaluates, and revises pricing.
+- **Cheaper Mode**: A specialized "Make it cheaper" feature that applies strict affordability constraints without exposing complex settings.
+- **Premium UI**: A clean, navy-themed (#000080) dashboard built with Next.js 15 and TailwindCSS 4.
+- **AI Scoring**: Real-time evaluation of _Affordability_, _Clarity_, and _Market Fit_.
 
-- Python 3.10+
-- Node.js 18+
-- OpenAI API Key
+---
 
-## Setup Instructions
+## 📂 Project Structure
 
-### Backend Setup
+- `backend/`: FastAPI server & LangGraph pricing engine.
+- `frontend/`: Next.js dashboard & interactive UI components.
 
-1. Navigate to the `backend` directory:
-   ```bash
-   cd backend
-   ```
-2. Create and activate a virtual environment:
-   ```bash
-   python3 -m venv venv
-   source venv/bin/activate
-   ```
-3. Install dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
-4. Create a `.env` file based on `.env.example`:
-   ```bash
-   cp .env.example .env
-   ```
-5. Add your `OPENAI_API_KEY` to the `.env` file.
-6. Run the FastAPI server:
-   ```bash
-   python -m app.main
-   ```
+---
 
-### Frontend Setup
+## ⚙️ Setup & Installation
 
-1. Navigate to the `frontend` directory:
-   ```bash
-   cd frontend
-   ```
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-3. Create a `.env` file based on `.env.example`:
-   ```bash
-   cp .env.example .env
-   ```
-4. Run the development server:
-   ```bash
-   npm run dev
-   ```
+### 1. Backend Setup
 
-## Usage
+```bash
+# Navigate to backend
+cd backend
 
-1. Open the frontend in your browser (usually `http://localhost:3000`).
-2. Enter your product details and features.
-3. Click "Generate Pricing".
-4. If you want a more competitive price point, click "Make it cheaper".
+# Create & activate virtual environment
+python3 -m venv venv
+source venv/bin/activate
+
+# Install dependencies
+pip install -r requirements.txt
+
+# Configure environment
+cp .env.example .env
+# Edit .env and add your OPENAI_API_KEY
+```
+
+**Run the Backend:**
+
+```bash
+python -m app.main
+```
+
+### 2. Frontend Setup
+
+```bash
+# Navigate to frontend
+cd frontend
+
+# Install dependencies
+npm install
+
+# Configure environment
+cp .env.example .env
+```
+
+**Run the Frontend:**
+
+```bash
+npm run dev
+```
+
+---
+
+## 🎨 Branding
+
+- **Primary Color**: `#000080` (Navy)
+- **Frameworks**: FastAPI, Next.js, LangGraph, TailwindCSS
+- **AI Model**: OpenAI `o4-mini`
+
+---
+
+## 📝 License
+
+MIT

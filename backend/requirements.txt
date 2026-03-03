@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+langgraph
+langchain-openai
+pydantic-settings
+python-multipart
+openai
+pip-chill
+setuptools

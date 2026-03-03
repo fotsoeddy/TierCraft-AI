@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from backend.app.schemas import PricingRequest, PricingResponse
-from backend.app.graph import run_pricing_agent
+from app.schemas import PricingRequest, PricingResponse
+from app.graph import run_pricing_agent
 
 app = FastAPI(title="TierCraft AI API")
 

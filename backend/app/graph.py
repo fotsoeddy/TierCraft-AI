@@ -1,8 +1,8 @@
 import json
 from typing import TypedDict, List, Dict, Any, Annotated
 from langgraph.graph import StateGraph, END
-from backend.app.llm import get_llm_response
-from backend.app.schemas import PricingRequest, PricingResponse
+from app.llm import get_llm_response
+from app.schemas import PricingRequest, PricingResponse
 
 class GraphState(TypedDict):
     input: PricingRequest
